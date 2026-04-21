@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core warm palette */
+  --surface: #fffefb;
+  --foreground: #2d2320;
+  --muted: #7a6a63;
+  --accent: #d9725c;
+  --accent-2: #6f8f6a;
+  --accent-3: #c995ab;
+  --accent-glow: color-mix(in srgb, var(--accent) 24%, transparent);
+
+  /* Page canvas (behind sections) — soft vertical drift + barely-there coral/sage glow */
+  --background: #faf4ee;
+  --canvas-wash-coral: color-mix(in srgb, var(--accent) 9%, transparent);
+  --canvas-wash-sage: color-mix(in srgb, var(--accent-2) 10%, transparent);
+
+  /* Light bands: each step reads distinct but stays in the same family */
+  --section-light: #fdf8f4;
+  --section-about-from: #fffbf8;
+  --section-about-to: #f6ebe3;
+  --section-lead-from: #fdf8f4;
+  --section-lead-to: #f3e4dc;
+  --section-travel-from: #fefaf7;
+  --section-travel-to: #ebe0d8;
+
+  /* Dark bands: gentle depth (still warm, not flat gray) */
+  --section-dark-exp: #ebe1d8;
+  --section-dark-exp-to: #dfd3c8;
+  --section-dark-projects: #e1d4ca;
+  --section-dark-projects-to: #d4c4b6;
+
+  /* Footer: warm charcoal */
+  --footer-surface: #453a36;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-surface: var(--surface);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes drift-slow {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.04) translate(0.5%, -0.5%);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 4.5s ease-in-out infinite;
+}
+
+.animate-drift-slow {
+  animation: drift-slow 22s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-soft,
+  .animate-drift-slow {
+    animation: none !important;
+  }
+
+  body {
+    background-attachment: scroll;
   }
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      ellipse 140% 70% at 0% -10%,
+      var(--canvas-wash-coral),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse 120% 60% at 100% 0%,
+      var(--canvas-wash-sage),
+      transparent 48%
+    ),
+    linear-gradient(175deg, #fffdfb 0%, #faf4ee 42%, #f3e9e1 100%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-3) 55%, transparent);
+  color: var(--foreground);
 }
